@@ -3,20 +3,20 @@ import pandas as pd
 from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestRegressor
 
-# Load Dataset
+
 df = pd.read_csv("carprice.csv")
 
-# Remove missing values
+
 df = df.dropna()
 
-# Convert numeric columns
+
 df['horsepower'] = pd.to_numeric(df['horsepower'], errors='coerce')
 df['peak-rpm'] = pd.to_numeric(df['peak-rpm'], errors='coerce')
 df['price'] = pd.to_numeric(df['price'], errors='coerce')
 
 df = df.dropna()
 
-# Label Encoding
+
 le_fuel = LabelEncoder()
 le_location = LabelEncoder()
 le_engine = LabelEncoder()
@@ -25,7 +25,7 @@ df['fuel-type'] = le_fuel.fit_transform(df['fuel-type'])
 df['engine-location'] = le_location.fit_transform(df['engine-location'])
 df['engine-type'] = le_engine.fit_transform(df['engine-type'])
 
-# Features and Target
+
 X = df[
     [
         'fuel-type',
@@ -40,7 +40,7 @@ X = df[
 
 y = df['price']
 
-# Train Model
+
 model = RandomForestRegressor(
     n_estimators=100,
     random_state=42
@@ -48,10 +48,10 @@ model = RandomForestRegressor(
 
 model.fit(X, y)
 
-# Dashboard Title
+
 st.title("Car Price Prediction Dashboard")
 
-# Dynamic Inputs from Dataset
+
 fuel = st.selectbox(
     "Fuel Type",
     le_fuel.classes_
@@ -112,7 +112,7 @@ if st.button("Predict Price"):
 
     st.success(f"Predicted Car Price: ₹ {prediction[0]:,.2f}")
 
-# Feature Importance Chart
+
 st.subheader("Feature Importance")
 
 importance_df = pd.DataFrame({
